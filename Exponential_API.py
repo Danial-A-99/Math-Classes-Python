@@ -108,7 +108,7 @@ class Exponential_Function:
     
 
 if __name__ == "__main__":
-    obje = Exponential_Function(3)
+    obje = Exponential_Function(2)
     obje.graph_expo_function()
     print(obje.invert_exponential_function("20 = 3^7"))
 

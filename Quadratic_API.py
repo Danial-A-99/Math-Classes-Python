@@ -33,6 +33,12 @@ class Quadratic_Function:
         print(f"Step 1 (Sub in values):\n d = ({self.b})^2 - 4({self.a})({self.c})")
         print(f"Step 2 (Solve individual values):\n d = ({self.b**2}) - {4*self.a*self.c}")
         print(f"Step 3 (Perform final calculations):\n d = {self.b**2 - 4*self.a*self.c}")
+        if (self.b**2 - 4*self.a*self.c) > 1:
+            print(f"There are two real roots!")
+        elif (self.b**2 - 4*self.a*self.c) == 0:
+            print(f"There is one real root!")
+        else:
+            print(f"There are no real roots :(")
         print(f"{"_":_^40}")
         return self.b**2 - 4*self.a*self.c
     
@@ -104,9 +110,9 @@ class Quadratic_Function:
 f(x) = {self.a}(x² + {((self.b/self.a))}) + {self.c}")
         print(f"Step 3 (Take the new b value and divide by two and square, take both + & - versions):\n\
 f(x) = {self.a}(x² + {((self.b/self.a)/2)**2} - {((self.b/self.a)/2)**2}) + {self.c}")
-        print(f"Step 3 (Take the - b value and move outside of brackets with c):\n\
+        print(f"Step 4 (Take the - b value and move outside of brackets with c):\n\
 f(x) = {self.a}(x² + {((self.b/self.a)/2)**2}) + {-(self.a*(((self.b/self.a)/2)**2))} + {self.c}")
-        print(f"Step 4 (Add -b and c and sqrt the values inside of the brackets, and place the ² outside of it):")
+        print(f"Step 5 (Add -b and c and sqrt the values inside of the brackets, and place the ² outside of it):")
         print(f"f(x) = {self.a}(x + {((self.b/self.a)/2)})² + {self.c-(self.a*(((self.b/self.a)/2)**2))}".replace("+ -","- ").replace(" 1(",""))
         
     def y_intercept(self):

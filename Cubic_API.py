@@ -76,6 +76,6 @@ class Cubic_Function:
 
 
 if __name__ == "__main__":
-    obje = Cubic_Function(2,3,4,-5)
+    obje = Cubic_Function(1,-1,2,-5)
     obje.graph_cubic_function()
     print(obje.get_root_terms())

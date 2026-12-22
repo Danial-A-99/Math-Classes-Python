@@ -49,7 +49,7 @@ class Linear_Function:
         print(f"y = {self.m}({self.x}) + {self.b}")
         print("Step 2: Find the Product of m & x")
         print(f"y = {self.m*self.x} + {self.b}")
-        print("Step 2: Solve the Rest of the equation for y")
+        print("Step 3: Solve the Rest of the equation for y")
         print(f"y = {self.m*self.x + self.b}")
 
 
