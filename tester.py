@@ -1,6 +1,6 @@
-from Quadratic_API import Quadratic_Function
+from Shape_API import Shape_Function
 
-obje = Quadratic_Function(1,2,-1)
 
-obje.get_discriminant_with_steps()
+obje = Shape_Function()
 
+print(obje.herons_triagle_formula(2,4,6))

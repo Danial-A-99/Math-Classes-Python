@@ -56,24 +56,33 @@ class Quadratic_Function:
         if self.roots_exist():
             discriminant = self.get_discriminant_with_steps()
             print("\nSolving For Roots Steps:")
-            print(f"Step 1 (Sub in values to Quadratic Formula):\n \
-                    x = -({self.b}) ± √({self.b}^2 - 4({self.a})({self.c})\n\
-        --------------------------------------------------\n\
-                        2({self.a}) \n")
-            print(f"Step 2 (Solve individual values):\n \
-                    x = -({self.b}) ± √({discriminant})\n\
-        ------------------------------------------\n\
-                        {2*self.a}\n ")
-            print(f"Step 3 (Solve for each individual X value):\n \
-                    x1 = -({self.b}) + ({discriminant**0.5}) \n\
-        ------------------------------------------ \n\
-                        {2*self.a} \n\
-                    x1 = {(-self.b + discriminant**0.5) /2}\n\
-        =======================================================\n\
-                    x2 = -({self.b}) - ({discriminant**0.5}) \n\
-        ------------------------------------------ \n\
-                        {2*self.a} \n\
-                    x1 = {(-self.b - discriminant**0.5) /2}\n")
+            print(f'''
+Step 1 (Sub in values to Quadratic Formula):
+    
+    -({self.b}) ± √({self.b}^2 - 4({self.a})({self.c})
+x = --------------------------------------------------
+                    2({self.a})
+
+Step 2 (Solve individual values):
+
+         -({self.b}) ± √({discriminant})
+x = --------------------------------------------------
+                    {2*self.a}
+                    
+Step 3 (Solve for each individual X value):
+
+            -({self.b}) + ({discriminant**0.5})
+x1 = --------------------------------------------------
+                    {2*self.a} 
+
+x1 = {(-self.b + discriminant**0.5) /2}
+
+            -({self.b}) - ({discriminant**0.5})
+x2 = --------------------------------------------------
+                    {2*self.a}
+
+x2 = {(-self.b - discriminant**0.5) /2}
+''')
             return [(-self.b+(discriminant)**0.5)/(2*self.a),
                     (-self.b-(discriminant)**0.5)/(2*self.a)]
         else:
@@ -88,7 +97,7 @@ class Quadratic_Function:
     def display_root_form_with_steps(self):
         if self.roots_exist():
             self.roots_finder_with_steps()
-            print(f"f(x) = {self.a}(x - {self.roots_finder()[0]}) (x - {self.roots_finder()[1]})")
+            print(f"f(x) = {self.a}(x - {self.roots_finder()[0]}) (x - {self.roots_finder()[1]})".replace("+ -","- ").replace("- -","+ ").replace(" 1("," ("))
         else:
             print("No Real Roots Exist")
 
@@ -113,7 +122,7 @@ f(x) = {self.a}(x² + {((self.b/self.a)/2)**2} - {((self.b/self.a)/2)**2}) + {se
         print(f"Step 4 (Take the - b value and move outside of brackets with c):\n\
 f(x) = {self.a}(x² + {((self.b/self.a)/2)**2}) + {-(self.a*(((self.b/self.a)/2)**2))} + {self.c}")
         print(f"Step 5 (Add -b and c and sqrt the values inside of the brackets, and place the ² outside of it):")
-        print(f"f(x) = {self.a}(x + {((self.b/self.a)/2)})² + {self.c-(self.a*(((self.b/self.a)/2)**2))}".replace("+ -","- ").replace(" 1(",""))
+        print(f"f(x) = {self.a}(x + {((self.b/self.a)/2)})² + {self.c-(self.a*(((self.b/self.a)/2)**2))}".replace("+ -","- ").replace("- -","+ ").replace(" 1("," ("))
         
     def y_intercept(self):
         return self.c
