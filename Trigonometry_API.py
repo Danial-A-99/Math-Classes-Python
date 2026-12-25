@@ -75,7 +75,7 @@ class Trigonometric_Function_Radians:#Radian_Measure_Function
     |     \  
     |      \
     |π/2 π/3\
-    |--------\
+    |________\
         1
 
     |\
@@ -90,7 +90,7 @@ class Trigonometric_Function_Radians:#Radian_Measure_Function
     |         \  
     |          \
     |π/2     π/4\
-    |------------\
+    |____________\
            1
 '''
 

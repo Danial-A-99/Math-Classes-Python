@@ -15,17 +15,17 @@ class frequent_functions:
         avg = sum_of_terms/num_of_terms
         return avg
 
-    def fibonacci(self,num_of_terms):
+    def fibonacci(self,num_of_terms:int):
         terms = [0,1]
         for i in range(num_of_terms - 2):
             terms.append(terms[-1] + terms[-2])
         return terms
 
-    def pascals_triangle_gen(self,num_of_rows):
+    def pascals_triangle_gen(self,exponent:int) -> list:
         templis = [1]
         triangle = [[templis[0]]]
         supertemplis = []
-        for _ in range(num_of_rows):
+        for _ in range(exponent):
             x = 0
             templis.append(0)
             templis.insert(0,0)
@@ -39,9 +39,13 @@ class frequent_functions:
                     newnum = templis[x] + templis[x+1]
                     supertemplis.append(newnum)
                     x+=1
+        triangle[0].append(0)
+        triangle[0].insert(0,0)
+        triangle[-1].append(0)
+        triangle[-1].insert(0,0)
         return triangle
 
-    def display_pascals_triangle(self,num_of_rows):
+    def display_pascals_triangle(self,num_of_rows:int) -> None:
         for row in self.pascals_triangle_gen(num_of_rows):
             print(str(row).replace("[","").replace("]",""))
 

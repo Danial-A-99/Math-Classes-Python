@@ -68,20 +68,15 @@ class Polynomial_Function:
     
     def exponent_replacer(self,equation):
         equation = (equation.replace("^0","⁰^").replace("^1","¹^").replace("^2","²^").replace("^3","³^").replace("^4","⁴^").replace("^5","⁵^").replace("^6","⁶^").replace("^7","⁷^").replace("^8","⁸^").replace("^9","⁹^").replace("^-0","⁻⁰^").replace("^-1","⁻¹^").replace("^-2","⁻²^").replace("^-3","⁻³^").replace("^-4","⁻⁴^").replace("^-5","⁻⁵^").replace("^-6","⁻⁶^").replace("^-7","⁻⁷^").replace("^-8","⁻⁸^").replace("^-9","⁻⁹^"))
-        if "^" not in equation:
-            print(equation)
-        else:
+        if "^" in equation:
             while True:
                 equation = (equation.replace("^0","⁰^").replace("^1","¹^").replace("^2","²^").replace("^3","³^").replace("^4","⁴^").replace("^5","⁵^").replace("^6","⁶^").replace("^7","⁷^").replace("^8","⁸^").replace("^9","⁹^").replace("^-0","⁻⁰^").replace("^-1","⁻¹^").replace("^-2","⁻²^").replace("^-3","⁻³^").replace("^-4","⁻⁴^").replace("^-5","⁻⁵^").replace("^-6","⁻⁶^").replace("^-7","⁻⁷^").replace("^-8","⁻⁸^").replace("^-9","⁻⁹^"))
                 equation = equation.strip()
                 if equation[-2] == "^" or "^0" not in equation or "^1" not in equation or "^2" not in equation or "^3" not in equation or "^4" not in equation or "^5" not in equation or "^6" not in equation or "^7" not in equation or "^8" not in equation or "^9" not in equation:
-                    if "^0" in equation or "^1" in equation or "^2" in equation or "^3" in equation or "^4" in equation or "^5" in equation or "^6" in equation or "^7" in equation or "^8" in equation or "^9" in equation:
-                        pass
-                    else:
+                    if "^0" not in equation or "^1" not in equation or "^2" not in equation or "^3" not in equation or "^4" not in equation or "^5" not in equation or "^6" not in equation or "^7" not in equation or "^8" not in equation or "^9" not in equation:
                         equation = equation.replace("^","")
                         break
-                else:
-                    pass
+
         return equation
 
     def regroup_terms(self):
@@ -91,6 +86,24 @@ class Polynomial_Function:
             final_equation += (f"{str((coeffs[i]))}{var[i]}{exp[i]} + ")
         equation = self.exponent_replacer(final_equation.replace(" + -"," - ").replace(" + +"," + ")[:-2])
         return equation
+
+    def expand_using_pascals_triangle(self,first_term=1,second_term=1,exponent=1):
+        thetriangle = frequent_functions()
+        thecoefficientslist = thetriangle.pascals_triangle_gen(exponent)[-1][1:-1]
+        expanded_equation = []
+        theexponent = exponent
+        for i in range(exponent+1):
+            group = (f"{thecoefficientslist[i]}*{first_term}^{theexponent}*{second_term}^{i}").split("*")
+            newgroup = []
+            for item in group:
+                if item.endswith("^1"):
+                    newgroup.append(item.replace("^1",""))
+                elif item != "1" and item.endswith("^0") == False:
+                    newgroup.append(item)
+            expanded_equation.append(self.exponent_replacer("".join(newgroup)))
+            theexponent -= 1
+
+        return expanded_equation
 
 class Polynomial_Details(Polynomial_Function):
     
@@ -194,7 +207,10 @@ class Polynomial_Details(Polynomial_Function):
     
 
 if __name__ == "__main__":
-    obje1 = Polynomial_Function("3x^10 + 4x^10 + 7x^8 - 6x^6 + 5x^6 - 12x^5 - 3x^5 + 4x^4 - 0.25x^1")
+    '''obje1 = Polynomial_Function("3x^10 + 4x^10 + 7x^8 - 6x^6 + 5x^6 - 12x^5 - 3x^5 + 4x^4 - 0.25x^1")
     print(obje1.regroup_terms())
     obje = Polynomial_Details("2x^2 + 3x^3 + 1x^1 + 5")
-    print(obje.e_and_c_of_func())
+    print(obje.e_and_c_of_func())'''
+    obje = Polynomial_Function("")
+    # (a + d)^2 (a + b)³ (b + c)
+    print(obje.expand_using_pascals_triangle("a","b",2)) # (a + b)⁰ = 1

@@ -1,6 +1,5 @@
-from Shape_API import Shape_Function
+from Trigonometry_API import Trigonometric_Function_Radians
 
+obje = Trigonometric_Function_Radians()
 
-obje = Shape_Function()
-
-print(obje.herons_triagle_formula(2,4,6))
+print(obje.get_special_triangles())
